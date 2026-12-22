@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ShardWorks Interactive</title>
+<meta name="description" content="ShardWorks Interactive, an independent game studio in Western Australia. Makers of Crystal Miner: Idle Tycoon.">
+<meta name="theme-color" content="#06060a">
+<style>
+  :root {
+    --bg: #06060a;
+    --ink: #d8e9fb;
+    --dim: #6f8597;
+    --cyan: #3ff2ff;
+    --violet: #c27bff;
+    --line: #1a2432;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: var(--bg); color: var(--ink);
+    font: 16px/1.5 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  body { display: flex; flex-direction: column; min-height: 100svh; overflow-x: hidden;
+    -webkit-tap-highlight-color: transparent; }
+
+  header { padding: 22px 24px 0; text-align: center; position: relative; z-index: 2; }
+  .studio { font-size: 13px; letter-spacing: .42em; text-transform: uppercase; color: var(--dim); }
+  .studio b { color: var(--ink); font-weight: 700; }
+
+  .stage { position: relative; flex: 1; min-height: 420px; display: flex; align-items: center; justify-content: center; }
+  canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: pointer; touch-action: manipulation; }
+  .hint { position: absolute; bottom: 14px; left: 0; right: 0; text-align: center; font-size: 12px;
+    letter-spacing: .3em; text-transform: uppercase; color: var(--dim); pointer-events: none; transition: opacity .6s; }
+  .count { position: absolute; top: 10px; left: 0; right: 0; text-align: center; font: 700 15px/1 ui-monospace, Menlo, Consolas, monospace;
+    color: var(--cyan); letter-spacing: .12em; opacity: 0; transition: opacity .4s; pointer-events: none; text-shadow: 0 0 12px #3ff2ff88; }
+
+  .panel { position: relative; z-index: 2; text-align: center; padding: 0 24px 28px; }
+  h1 { margin: 0; font-size: clamp(28px, 6vw, 44px); line-height: 1.1; letter-spacing: -.01em; }
+  h1 span { color: var(--violet); white-space: nowrap; }
+  .tag { margin: 10px auto 22px; max-width: 30em; color: #a9bccc; }
+
+  .buttons { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 22px; border-radius: 12px;
+    font-weight: 700; font-size: 15px; text-decoration: none; color: var(--ink); border: 1px solid var(--line);
+    background: #0b0f17; transition: transform .12s, border-color .2s, box-shadow .2s; }
+  .btn:hover { border-color: #2e4256; }
+  .btn:active { transform: scale(.97); }
+  .btn small { display: block; font-size: 10px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--dim); }
+  .btn .t { text-align: left; line-height: 1.15; }
+  .btn.play { border-color: #3ff2ff66; box-shadow: 0 0 24px #3ff2ff22, inset 0 0 18px #3ff2ff12; }
+  .btn.play:hover { box-shadow: 0 0 32px #3ff2ff44, inset 0 0 18px #3ff2ff1f; }
+  .btn.soon { opacity: .62; cursor: default; }
+  .btn.soon:active { transform: none; }
+  .btn.mail { border-color: #c27bff55; }
+  .ico { width: 22px; height: 22px; flex: none; }
+
+  footer { position: relative; z-index: 2; text-align: center; padding: 18px 24px calc(22px + env(safe-area-inset-bottom));
+    font-size: 13px; color: var(--dim); border-top: 1px solid #10161f; }
+  footer a { color: #8fb4d6; text-decoration: none; margin: 0 8px; }
+  footer a:hover { text-decoration: underline; }
+  @media (prefers-reduced-motion: reduce) { .btn { transition: none; } }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="studio"><b>ShardWorks</b> Interactive</div>
+</header>
+
+<div class="stage">
+  <canvas id="c" aria-label="A glowing crystal you can tap"></canvas>
+  <div class="count" id="count"></div>
+  <div class="hint" id="hint">Tap the crystal</div>
+</div>
+
+<section class="panel">
+  <h1>Crystal Miner: <span>Idle Tycoon</span></h1>
+  <p class="tag">Build a neon mining empire. Automate your mines, merge drones and smelt your way to riches.</p>
+
+  <div class="buttons">
+    <a class="btn play" href="https://play.google.com/store/apps/details?id=com.shardworks.crystalminer" rel="noopener">
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.8v16.4c0 .8.9 1.3 1.6.9l13.1-8.2c.6-.4.6-1.3 0-1.7L7.6 2.9C6.9 2.5 6 3 6 3.8z" fill="#3ff2ff"/></svg>
+      <span class="t"><small>Get it on</small>Google Play</span>
+    </a>
+    <span class="btn soon" aria-disabled="true">
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.6" fill="none" stroke="#8fa3b5" stroke-width="1.8"/><circle cx="12" cy="18.2" r="1" fill="#8fa3b5"/></svg>
+      <span class="t"><small>iPhone and iPad</small>Coming soon</span>
+    </span>
+    <a class="btn mail" href="mailto:shardworksgames@gmail.com?subject=Crystal%20Miner">
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="2" fill="none" stroke="#c27bff" stroke-width="1.8"/><path d="M4 7l8 6 8-6" fill="none" stroke="#c27bff" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      <span class="t"><small>Questions or feedback</small>Contact us</span>
+    </a>
+  </div>
+</section>
+
+<footer>
+  <a href="https://shardworks-interactive.github.io/crystal-miner/privacy-policy.html">Privacy policy</a>
+  <a href="https://shardworks-interactive.github.io/crystal-miner/delete-account.html">Delete account</a>
+  <div style="margin-top:8px">© <span id="yr">2026</span> ShardWorks Interactive · Western Australia</div>
+</footer>
+
+<script>
+(() => {
+  const cv = document.getElementById('c');
+  const ctx = cv.getContext('2d');
+  const hint = document.getElementById('hint');
+  const countEl = document.getElementById('count');
+  document.getElementById('yr').textContent = new Date().getFullYear();
+
+  const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let W = 0, H = 0, DPR = 1, R = 100, cx = 0, cy = 0;
+
+  let taps = 0;
+  try { taps = parseInt(localStorage.getItem('sw_taps') || '0', 10) || 0; } catch (e) {}
+  const showCount = () => {
+    if (taps > 0) { countEl.textContent = taps.toLocaleString() + (taps === 1 ? ' SHARD' : ' SHARDS'); countEl.style.opacity = 1; }
+  };
+  showCount();
+
+  function resize() {
+    DPR = Math.min(window.devicePixelRatio || 1, 2);
+    const r = cv.getBoundingClientRect();
+    W = r.width; H = r.height;
+    cv.width = Math.round(W * DPR); cv.height = Math.round(H * DPR);
+    ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    R = Math.min(W, H) * 0.30;
+    cx = W / 2; cy = H / 2;
+  }
+  window.addEventListener('resize', resize);
+  resize();
+
+  // Background dust
+  const dust = Array.from({ length: 60 }, () => ({
+    x: Math.random(), y: Math.random(), z: 0.3 + Math.random() * 0.7, p: Math.random() * Math.PI * 2
+  }));
+
+  // Shards and rings from taps
+  let shards = [], rings = [];
+  let pulse = 0;          // 0..1, decays after a tap
+
+  function hexPath(r, rot) {
+    ctx.beginPath();
+    for (let i = 0; i < 6; i++) {
+      const a = rot + i * Math.PI / 3 - Math.PI / 2;
+      const x = cx + Math.cos(a) * r, y = cy + Math.sin(a) * r;
+      i ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
+    }
+    ctx.closePath();
+  }
+
+  function burst(x, y) {
+    const n = reduce ? 10 : 26;
+    for (let i = 0; i < n; i++) {
+      const a = Math.random() * Math.PI * 2;
+      const s = (2 + Math.random() * 6) * (R / 120);
+      shards.push({
+        x, y, vx: Math.cos(a) * s, vy: Math.sin(a) * s - 1.5,
+        life: 1, size: 3 + Math.random() * 6, rot: Math.random() * 6, vr: (Math.random() - .5) * .4,
+        hue: Math.random() < .5 ? 'c' : 'v'
+      });
+    }
+    rings.push({ r: R * 0.9, life: 1 });
+  }
+
+  function onTap(e) {
+    const r = cv.getBoundingClientRect();
+    const px = (e.touches ? e.touches[0].clientX : e.clientX) - r.left;
+    const py = (e.touches ? e.touches[0].clientY : e.clientY) - r.top;
+    const d = Math.hypot(px - cx, py - cy);
+    if (d > R * 1.25) return; // only the crystal counts
+    taps++;
+    try { localStorage.setItem('sw_taps', String(taps)); } catch (err) {}
+    showCount();
+    hint.style.opacity = 0;
+    pulse = 1;
+    burst(cx + (px - cx) * 0.4, cy + (py - cy) * 0.4);
+    if (navigator.vibrate) { try { navigator.vibrate(12); } catch (err) {} }
+    if (taps % 100 === 0) { for (let k = 0; k < 4; k++) burst(cx, cy); }
+  }
+  cv.addEventListener('pointerdown', onTap);
+
+  let t0 = performance.now();
+  function frame(now) {
+    const dt = Math.min(0.05, (now - t0) / 1000); t0 = now;
+    const t = now / 1000;
+    ctx.clearRect(0, 0, W, H);
+
+    // Background glow
+    const g0 = ctx.createRadialGradient(cx, cy, 0, cx, cy, Math.max(W, H) * 0.6);
+    g0.addColorStop(0, 'rgba(120,60,200,0.20)');
+    g0.addColorStop(0.45, 'rgba(30,20,60,0.10)');
+    g0.addColorStop(1, 'rgba(6,6,10,0)');
+    ctx.fillStyle = g0; ctx.fillRect(0, 0, W, H);
+
+    // Dust
+    for (const d of dust) {
+      const y = ((d.y * H - t * 8 * d.z) % H + H) % H;
+      const a = 0.15 + 0.35 * (0.5 + 0.5 * Math.sin(t * 1.3 + d.p));
+      ctx.fillStyle = 'rgba(160,220,255,' + (a * d.z).toFixed(3) + ')';
+      ctx.fillRect(d.x * W, y, 1.6 * d.z, 1.6 * d.z);
+    }
+
+    pulse = Math.max(0, pulse - dt * 2.2);
+    const breathe = reduce ? 0 : Math.sin(t * 1.6) * 0.025;
+    const scale = 1 + breathe + pulse * 0.08;
+    const rot = 0; // crystal stays upright, no spinning
+
+    // Outer glow ring
+    ctx.save();
+    ctx.shadowColor = '#c27bff';
+    ctx.shadowBlur = 40 + pulse * 40;
+    ctx.lineWidth = R * 0.11;
+    ctx.strokeStyle = '#b562ff';
+    hexPath(R * scale, rot);
+    ctx.stroke();
+    ctx.restore();
+
+    // Bright edge on the outer ring
+    ctx.lineWidth = R * 0.035;
+    ctx.strokeStyle = 'rgba(235,200,255,0.9)';
+    hexPath(R * scale * 1.0, rot); ctx.stroke();
+
+    // Dark crystal body
+    const body = ctx.createRadialGradient(cx, cy - R * 0.2, R * 0.1, cx, cy, R * 0.95);
+    body.addColorStop(0, '#2a1846');
+    body.addColorStop(1, '#0c0716');
+    ctx.fillStyle = body;
+    hexPath(R * scale * 0.94, rot); ctx.fill();
+
+    // Facet lines
+    ctx.strokeStyle = 'rgba(194,123,255,0.18)';
+    ctx.lineWidth = 1.2;
+    for (let i = 0; i < 6; i++) {
+      const a = rot + i * Math.PI / 3 - Math.PI / 2;
+      ctx.beginPath(); ctx.moveTo(cx, cy);
+      ctx.lineTo(cx + Math.cos(a) * R * scale * 0.94, cy + Math.sin(a) * R * scale * 0.94);
+      ctx.stroke();
+    }
+
+    // Inner thin ring, counter-rotating
+    ctx.strokeStyle = 'rgba(200,170,255,0.55)';
+    ctx.lineWidth = 1.6;
+    hexPath(R * scale * 0.62, 0); ctx.stroke();
+
+    // Core
+    const coreR = R * (0.42 + pulse * 0.25 + (reduce ? 0 : Math.sin(t * 2.4) * 0.03));
+    const core = ctx.createRadialGradient(cx, cy, 0, cx, cy, coreR);
+    core.addColorStop(0, 'rgba(255,255,255,1)');
+    core.addColorStop(0.12, 'rgba(240,215,255,0.95)');
+    core.addColorStop(0.4, 'rgba(180,110,255,0.45)');
+    core.addColorStop(1, 'rgba(120,60,200,0)');
+    ctx.fillStyle = core;
+    ctx.beginPath(); ctx.arc(cx, cy, coreR, 0, Math.PI * 2); ctx.fill();
+
+    // Rings from taps
+    rings = rings.filter(r => r.life > 0);
+    for (const r of rings) {
+      r.life -= dt * 1.6; r.r += dt * R * 1.6;
+      ctx.strokeStyle = 'rgba(63,242,255,' + Math.max(0, r.life * 0.6).toFixed(3) + ')';
+      ctx.lineWidth = 2;
+      hexPath(r.r, rot); ctx.stroke();
+    }
+
+    // Shards
+    shards = shards.filter(s => s.life > 0);
+    for (const s of shards) {
+      s.life -= dt * 0.9;
+      s.vy += 9 * dt * (R / 120);
+      s.vx *= 0.99; s.x += s.vx; s.y += s.vy; s.rot += s.vr;
+      const a = Math.max(0, s.life);
+      ctx.save();
+      ctx.translate(s.x, s.y); ctx.rotate(s.rot);
+      ctx.fillStyle = s.hue === 'c' ? 'rgba(63,242,255,' + a + ')' : 'rgba(194,123,255,' + a + ')';
+      ctx.beginPath();
+      ctx.moveTo(0, -s.size); ctx.lineTo(s.size * 0.55, 0); ctx.lineTo(0, s.size); ctx.lineTo(-s.size * 0.55, 0);
+      ctx.closePath(); ctx.fill();
+      ctx.restore();
+    }
+
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
